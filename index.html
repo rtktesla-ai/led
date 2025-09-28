@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>LED Control</title>
+  <style>
+    body { background:#111; color:white; text-align:center; font-family:sans-serif; }
+    input[type=range] { width:80%; }
+  </style>
+</head>
+<body>
+  <h1>LED Control</h1>
+  <input type="color" id="colorPicker" value="#ffffff"><br><br>
+  <label>Brightness:</label><br>
+  <input type="range" id="brightness" min="0" max="100" value="100"><br><br>
+  <button onclick="sendColor()">Set Color</button>
+  <button onclick="turnOff()">Off</button>
+
+  <script>
+    const PHONE_IP = "192.168.1.50"; // replace with your phone’s IP
+    const PORT = 3000;
+
+    function sendColor() {
+      const hex = document.getElementById("colorPicker").value;
+      const brightness = document.getElementById("brightness").value / 100;
+
+      let r = parseInt(hex.substr(1,2),16);
+      let g = parseInt(hex.substr(3,2),16);
+      let b = parseInt(hex.substr(5,2),16);
+
+      r = Math.round(r * brightness);
+      g = Math.round(g * brightness);
+      b = Math.round(b * brightness);
+
+      fetch(`http://${PHONE_IP}:${PORT}/setColor?r=${r}&g=${g}&b=${b}`);
+    }
+
+    function turnOff() {
+      fetch(`http://${PHONE_IP}:${PORT}/setColor?r=0&g=0&b=0`);
+    }
+  </script>
+</body>
+</html>
