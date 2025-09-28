@@ -4,21 +4,27 @@
   <title>LED Control</title>
   <style>
     body { background:#111; color:white; text-align:center; font-family:sans-serif; }
-    input[type=range] { width:80%; }
+    input[type=range], input[type=color] { width:80%; margin:5px 0; }
+    button { margin:5px; padding:10px 20px; font-size:16px; }
+    h1 { margin-top:20px; }
   </style>
 </head>
 <body>
   <h1>LED Control</h1>
+
   <input type="color" id="colorPicker" value="#ffffff"><br><br>
+
   <label>Brightness:</label><br>
   <input type="range" id="brightness" min="0" max="100" value="100"><br><br>
+
   <button onclick="sendColor()">Set Color</button>
   <button onclick="turnOff()">Off</button>
 
   <script>
-    const PHONE_IP = "192.168.1.50"; // replace with your phone’s IP
+    const PHONE_IP = "192.168.50.67"; // your Android phone IP
     const PORT = 3000;
 
+    // Send RGB color + brightness to bridge
     function sendColor() {
       const hex = document.getElementById("colorPicker").value;
       const brightness = document.getElementById("brightness").value / 100;
@@ -31,9 +37,11 @@
       g = Math.round(g * brightness);
       b = Math.round(b * brightness);
 
+      // Official app-compatible packet via bridge
       fetch(`http://${PHONE_IP}:${PORT}/setColor?r=${r}&g=${g}&b=${b}`);
     }
 
+    // Turn off LEDs (official app-compatible)
     function turnOff() {
       fetch(`http://${PHONE_IP}:${PORT}/setColor?r=0&g=0&b=0`);
     }
